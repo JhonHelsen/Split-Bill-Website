@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GoSplit Web</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: auto; padding: 20px; }
+        .box { border: 1px solid #ccc; padding: 20px; border-radius: 10px; background: #f9f9f9; }
+        input { width: 100%; padding: 10px; margin: 5px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; padding: 15px; background: #d4edda; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2 style="text-align:center;">💸 GoSplit Web</h2>
+        
+        <form method="POST" action="/">
+            <label>Total Tagihan (Rp):</label>
+            <input type="number" name="bill" placeholder="Contoh: 100000" required>
+            
+            <label>Pajak (%):</label>
+            <input type="number" name="tax" placeholder="Contoh: 10" value="10">
+            
+            <label>Service (%):</label>
+            <input type="number" name="service" placeholder="Contoh: 5" value="5">
+            
+            <button type="submit">HITUNG SEKARANG</button>
+        </form>
+
+        {{if .ShowResult}}
+        <div class="result">
+            <h3>Hasil Perhitungan:</h3>
+            <p>Subtotal: Rp {{.Subtotal}}</p>
+            <p>Pajak & Service: Rp {{.Tax}} + Rp {{.Service}}</p>
+            <hr>
+            <h2>Total: Rp {{.Total}}</h2>
+            <p>Jika dibagi 2 orang: <b>Rp {{.SplitBy2}} /org</b></p>
+        </div>
+        {{end}}
+    </div>
+
+</body>
+</html>
